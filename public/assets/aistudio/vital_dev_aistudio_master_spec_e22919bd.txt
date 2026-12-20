@@ -1,0 +1,988 @@
+VITAL.DEV — GOOGLE AI STUDIO COMPLETE WEBSITE BUILD SPECIFICATION
+Version: 1.0
+Owner/creator: Yuan
+Target repository: https://github.com/secretoplatatito-wq/vital-dev
+Deployment target: GitHub Pages (free hosting)
+Brand/domain name: vital.dev (the domain is a brand name; do not assume the owner owns the custom domain)
+
+======================================================================
+0. PRIMARY INSTRUCTION
+======================================================================
+
+Act as a senior full-stack engineer, software architect, UI/UX designer, database engineer, security engineer, and QA engineer.
+
+Build VITAL.DEV: a real, responsive digital marketplace and freelance resource website where the owner can publish and sell digital products such as wallpapers, widgets, phone ideas, prompts, skills, cooking resources, coding resources, templates, and other digital essentials.
+
+This is NOT a landing-page-only exercise. Implement the complete frontend, backend integration, database schema/migrations, authentication, administrator dashboard, category manager, product upload system, product pages, checkout architecture, points wallet, delivery workflow, customer support requests, Telegram notifications, analytics, blog, contact/about pages, tests, and GitHub Pages deployment configuration.
+
+Do not create fake buttons, fake payments, fake analytics, fake customer accounts, or pretend integrations are live. If credentials or merchant onboarding are unavailable, provide a clearly labeled configuration or sandbox mode. Never claim a deployment, repository creation, payment integration, or external action succeeded unless it actually did.
+
+Use the three reference screenshots supplied with this prompt as visual inspiration:
+- Screenshot 1: premium dark black/purple/violet landing page, cosmic details, centered oversized headline, restrained violet gradient accents, clean navigation.
+- Screenshot 2: abstract purple gradient atmosphere and layered glowing shapes.
+- Screenshot 3: dark navy/purple page with subtle flowing wave decorations and elegant typography.
+Create an original VITAL.DEV design. Do not copy the reference websites.
+
+======================================================================
+1. BRAND AND VISUAL DESIGN
+======================================================================
+
+Brand: vital.dev
+Creator identity: Yuan
+Positioning: independent digital marketplace and curated digital essentials.
+
+Visual direction:
+- Deep black, near-black navy, violet, purple, and restrained lavender.
+- Premium, clean, modern, artistic, and professional.
+- Large, confident white typography.
+- Selective violet gradient text.
+- Subtle ambient radial lighting.
+- Fine particles only where useful.
+- Soft glass surfaces used sparingly.
+- Elegant borders, spacing, and typography.
+- Smooth but performance-conscious motion.
+- Original SVG/CSS decorations.
+- No generic AI-generated imagery.
+- No stock images unless explicitly selected by the administrator.
+- Product images should come from owner uploads.
+- No AI Studio branding, watermarks, signatures, or AI traces.
+
+Avoid:
+- Generic template appearance.
+- Excessive gradients on every component.
+- Excessive blur that harms readability.
+- Random decorative elements.
+- Fake 3D effects.
+- Unnecessary sci-fi/hacker styling.
+- Animation that causes mobile lag or battery drain.
+
+Use a consistent design system for:
+- Colors and category themes.
+- Typography scale.
+- Spacing.
+- Buttons.
+- Cards.
+- Dialogs.
+- Form fields.
+- Badges.
+- Navigation.
+- Loading, empty, error, and success states.
+
+Homepage headline suggestion:
+“Everything essential. One digital space.”
+
+Supporting text:
+“Explore digital essentials, creative resources, ideas, tools, and carefully crafted products made for everyday use.”
+
+Hero buttons:
+- Explore Store
+- Discover Categories
+
+======================================================================
+2. HOMEPAGE AND NAVIGATION
+======================================================================
+
+Build a polished landing page with:
+- Logo/wordmark: vital.dev
+- Home
+- Store
+- Categories
+- Blog
+- About
+- Contact
+- Search
+- Account/profile access
+
+The landing page should use the first reference screenshot as the primary visual direction. Include an announcement/trust strip, hero section, featured products, category previews, and curated content.
+
+Use a responsive navigation system. On mobile, provide a clean menu/drawer with accessible controls.
+
+Internal navigation should behave like a modern SPA. Use a GitHub Pages-compatible routing strategy, preferably hash-based routing or another solution with correct refresh/deep-link behavior.
+
+Do not disable legitimate browser refresh, back, or forward navigation.
+
+======================================================================
+3. BETA ANNOUNCEMENT
+======================================================================
+
+On the first visit, show a polished beta dialog:
+
+“Welcome to vital.dev. This website is currently in beta. Some products or features may contain bugs, glitches, or temporary interruptions. Thank you for exploring.”
+
+Display:
+- Current version.
+- Beta status.
+- Continue button.
+
+Continue closes the dialog. Persist acceptance using local storage or an equivalent mechanism. Show again when the version changes or the administrator resets the announcement.
+
+Admin settings must control:
+- Announcement text.
+- Version.
+- Beta status.
+- Enabled/disabled state.
+- Reset announcement acceptance.
+
+======================================================================
+4. CAPTCHA AND VISITOR PROTECTION
+======================================================================
+
+Use Cloudflare Turnstile or a suitable CAPTCHA provider.
+
+Requirements:
+- CAPTCHA token must be verified server-side.
+- Reject invalid, expired, and replayed tokens where supported.
+- Rate-limit suspicious requests.
+- Do not count an unverified visitor as a verified visit.
+- Record failed CAPTCHA attempts as failed verifications, not as proof that every visitor is a bot.
+- Do not expose secret keys in frontend code.
+- Avoid repeatedly challenging legitimate users during normal browsing.
+
+The public site may be browsed after successful verification. Provide clear error and retry states.
+
+======================================================================
+5. DYNAMIC CATEGORY MANAGEMENT AND THEMES
+======================================================================
+
+Initial categories:
+1. Wallpapers
+2. Widgets
+3. Phone Ideas
+4. Prompts
+5. Skills
+6. Cooking
+7. Coding
+8. Security
+9. Resources
+10. Templates
+
+These are initial entries, not a fixed list.
+
+The administrator can create unlimited additional categories through an admin-only plus (+) control.
+
+Category fields:
+- Name
+- Description
+- Icon
+- Primary color
+- Secondary color
+- Background color
+- Optional gradient
+- Optional decorative background
+- Slug
+- Visibility
+- Display order
+
+Admin can:
+- Create
+- Edit
+- Delete
+- Hide/show
+- Reorder
+- Publish/unpublish
+
+Enforce admin permissions on the server and database. Hiding the button in the frontend is not security.
+
+Example category themes:
+- Wallpapers: black, dark purple, violet.
+- Widgets: dark blue, lavender.
+- Phone Ideas: purple, soft pink.
+- Cooking: warm white, orange, cream.
+- Coding: blue, white, navy.
+- Security: black, dark red, crimson. This category is for legitimate defensive security resources only.
+- Prompts: purple, violet, blue.
+
+When scrolling through categories, smoothly blend the page background between category themes using intersection observers and CSS transitions. Avoid abrupt color changes. Respect reduced-motion preferences and optimize for mobile.
+
+======================================================================
+6. STORE AND PRODUCT DATA
+======================================================================
+
+Build a functional product marketplace.
+
+Each product supports:
+- Unique ID
+- Name
+- Description
+- Category
+- Price in PHP
+- Optional icon
+- Main preview
+- Multiple preview images
+- Specifications
+- What's included
+- Instructions
+- Compatibility information when relevant
+- Tags
+- Status
+- Created date
+- Updated date
+- Purchase count
+- Availability
+- Delivery configuration (private)
+
+Product cards display:
+- Product name
+- Price
+- Category
+- Preview image/icon
+- Status badge
+
+Product status badges:
+- NEW: green
+- SALE: red
+- SOLD OUT: gray
+- UPDATED: yellow
+- STOCKING: orange
+
+Admin can change status at any time.
+
+Product details page:
+- Product title
+- Description
+- Price
+- Category
+- Status
+- Preview gallery
+- Specifications
+- What's included
+- Instructions
+- Compatibility
+- Purchase button
+
+Support multiple previews. An admin-only plus (+) control allows adding previews after product creation. Customers must never see upload controls.
+
+======================================================================
+7. ADMIN-ONLY PRODUCT UPLOAD
+======================================================================
+
+Create an authenticated administrator-only upload interface with two methods:
+
+METHOD 1: JSON UPLOAD
+METHOD 2: MANUAL UPLOAD
+
+JSON upload:
+- Accept a JSON file.
+- Parse and validate before saving.
+- Show a preview/confirmation step.
+- Detect invalid syntax, missing fields, invalid prices, duplicate IDs, unknown categories, unsupported statuses, invalid URLs, and missing delivery configuration.
+- Allow optional product icon.
+- Do not expose private delivery data through public product endpoints.
+
+Suggested JSON shape:
+
+{
+  "id": "product-001",
+  "name": "Example Digital Wallpaper Pack",
+  "description": "A collection of carefully designed wallpapers.",
+  "category": "wallpapers",
+  "pricePhp": 20,
+  "icon": null,
+  "status": "NEW",
+  "tags": ["wallpaper", "mobile", "digital"],
+  "previews": [],
+  "delivery": {
+    "type": "google_drive",
+    "url": "PRIVATE_GOOGLE_DRIVE_URL"
+  }
+}
+
+This is an example only. Document the actual schema and validate all inputs.
+
+Manual upload fields:
+- Product title
+- Description
+- Category
+- Price
+- Icon
+- Preview images
+- Status
+- Delivery type
+- Google Drive URL or uploaded file
+- Additional product information
+
+Support editing, unpublishing, hiding, deleting, and restoring products. Validate file types, file sizes, and URLs on the server.
+
+======================================================================
+8. CUSTOMER ACCOUNTS
+======================================================================
+
+Public visitors may browse without an account. Require authentication before checkout or points use.
+
+Implement:
+- Registration
+- Login
+- Logout
+- Profile
+- Purchase history
+- Points wallet
+- Completed orders
+- Pending orders
+- Failed orders
+- Delivery status
+- Support requests
+- Account settings
+
+Use secure authentication. Never store plaintext passwords.
+
+Customers may only access their own private account data, orders, wallet, and support requests. Enforce this using backend authorization and database Row Level Security (RLS), not just frontend checks.
+
+======================================================================
+9. CHECKOUT AND PAYMENT METHODS
+======================================================================
+
+Payment methods:
+1. GCash
+2. ShopeePay
+3. vital.dev Points
+
+Display prices in PHP.
+
+For GCash and ShopeePay, integrate through a legitimate payment provider that officially supports the required payment methods in the Philippines. Check the provider's current official documentation before implementation.
+
+Payment must be server-side and verified through signed provider webhooks.
+
+Never trust:
+- Frontend success messages
+- Customer screenshots as automated proof
+- Browser local storage
+- Customer-edited order statuses
+- A button click as proof of payment
+
+Payment flow:
+1. Customer selects a product.
+2. Customer selects payment method.
+3. Backend creates an order.
+4. Backend creates/initiates payment with the provider.
+5. Customer completes provider checkout.
+6. Backend receives webhook.
+7. Backend verifies signature and payment amount.
+8. Backend confirms correct order and currency.
+9. Backend marks order PAID.
+10. Backend starts delivery.
+11. Customer sees the order and delivery status.
+
+Canceled/failed payments:
+- No delivery.
+- No points.
+- Preserve order history.
+- Allow safe retry when appropriate.
+
+Use idempotency to prevent duplicate payments, orders, deliveries, and points awards.
+
+If provider credentials or merchant onboarding are unavailable, implement a clearly labeled sandbox or manual-verification mode. Never simulate real payment success or claim live integration is configured when it is not.
+
+Manual payment verification must be explicitly labeled and require administrator review. Do not automatically trust customer-submitted payment claims.
+
+======================================================================
+10. POINTS AND REWARDS
+======================================================================
+
+Exact rule:
+Every PHP 1.00 spent through a successfully confirmed GCash or ShopeePay purchase earns 0.5 points.
+
+Examples:
+- PHP 10 = 5 points
+- PHP 20 = 10 points
+- PHP 50 = 25 points
+- PHP 100 = 50 points
+- PHP 200 = 100 points
+
+Use integer half-point units internally if necessary to avoid floating-point errors.
+
+Rules:
+- Confirmed GCash purchases earn points.
+- Confirmed ShopeePay purchases earn points.
+- Points-funded purchases earn no new points.
+- Failed payments earn zero points.
+- Canceled payments earn zero points.
+- Unconfirmed payments earn zero points.
+- Duplicate webhooks must not award points twice.
+- Refunds must reverse points according to a documented policy.
+
+The checkout must display:
+- Product price
+- Current points balance
+- Points required
+- Remaining balance
+
+Do not permit negative balances. Deduct points server-side in an atomic database transaction. Keep a ledger of all point awards, redemptions, and reversals with order references.
+
+======================================================================
+11. AUTOMATIC DIGITAL PRODUCT DELIVERY
+======================================================================
+
+After verified payment, automatically deliver the purchased product.
+
+Supported delivery types:
+- Google Drive link
+- Uploaded digital file
+- Other configured delivery sources
+
+Delivery workflow:
+1. Verify order is PAID.
+2. Verify product delivery configuration exists.
+3. Authorize the correct customer/order.
+4. Generate or retrieve authorized download access.
+5. Associate delivery with the correct order and customer.
+6. Show download access in the customer's order page.
+7. Mark delivery successful only after the delivery step actually completes.
+
+Keep private delivery URLs in server-side storage/database access paths only. Do not expose them in public product API responses, public JSON, or frontend source.
+
+Prefer private storage and expiring authenticated download links when possible.
+
+For ordinary Google Drive sharing links, explain the access and revocation limitations. Do not claim that a revealed public link can never be shared.
+
+Order states:
+- CREATED
+- PENDING_PAYMENT
+- PAID
+- DELIVERING
+- DELIVERED
+- DELIVERY_FAILED
+- CANCELED
+- REFUNDED
+
+Use these consistently across frontend and backend. Never deliver for an unverified, canceled, or failed payment.
+
+======================================================================
+12. FAILED DELIVERY SUPPORT REQUEST
+======================================================================
+
+If payment is confirmed but delivery fails, show the customer a “SEND REQUEST” button.
+
+On submission:
+- Verify the logged-in customer owns the order.
+- Verify payment is confirmed.
+- Verify delivery failed or remains incomplete.
+- Collect order ID, product, and issue description.
+- Generate a unique support request ID.
+- Save request to database.
+- Notify admin Telegram bot.
+- Show confirmation to customer.
+
+Prevent duplicate spam requests for the same order.
+
+Request states:
+- SUBMITTED
+- RECEIVED
+- UNDER REVIEW
+- RESOLVED
+
+Never let customers use this feature to claim products they did not purchase.
+
+======================================================================
+13. TELEGRAM ADMIN BOT
+======================================================================
+
+Use a Telegram bot for private administrator notifications.
+
+Bot token and authorized chat ID must be server-side environment secrets. Never expose them in frontend code or GitHub.
+
+Only send admin notifications to the configured authorized chat.
+
+Purchase notification example:
+
+VITAL.DEV — NEW PURCHASE
+Status: CONFIRMED
+Product: Example Wallpaper Pack
+Order ID: ORD-00001
+Amount: PHP 20.00
+Payment Method: GCash
+Points Awarded: 10
+Customer: Registered customer
+Delivery: SUCCESS
+Time: Verified transaction timestamp
+
+Use actual values from verified backend records.
+
+Do not send confirmed-purchase notifications for pending, canceled, failed, or unverified payments.
+
+Delivery failure notification:
+
+VITAL.DEV — DELIVERY FAILURE
+Order ID: ORD-00001
+Product: Example Product
+Payment: CONFIRMED
+Delivery: FAILED
+Customer Request: Submitted
+Action Required: Review and resolve delivery issue.
+
+Product request notifications should include request ID, requested product, category, description, and date.
+
+Other useful alerts:
+- New product published
+- Product updated
+- Product sold out
+- New support request
+- Payment verification failure
+- Repeated suspicious CAPTCHA activity
+
+Provide a /stats command restricted to the authorized admin chat ID.
+
+Stats should include:
+- Verified web visits
+- Confirmed purchases
+- Failed CAPTCHA attempts
+- Delivery failures
+- Reloads
+- Confirmed revenue
+- Points awarded
+- Product-specific purchase counts
+
+Bot and dashboard must use the same database figures.
+
+======================================================================
+14. ANALYTICS DASHBOARD
+======================================================================
+
+Create admin-only analytics.
+
+Metrics:
+- Web Visits: unique visitor sessions that passed CAPTCHA.
+- Web Purchases: confirmed purchases only.
+- Bots/CAPTCHA Failures: failed CAPTCHA attempts, accurately labeled as failures rather than definitive bot identification.
+- Failed to Deliver: confirmed purchases with unsuccessful delivery.
+- Reloads: actual document reloads, not normal SPA navigation.
+- Revenue: confirmed purchase value with refunds/cancellations handled correctly.
+- Points Distributed: successfully awarded points.
+- Product Purchases: count by product.
+
+Requirements:
+- Store events in database.
+- Avoid duplicate unique-session counting.
+- Use privacy-conscious identifiers.
+- Only count verified visits after successful CAPTCHA.
+- Do not count checkout attempts as purchases.
+- Refresh data without reloading the full site.
+- Add date filters and refresh control.
+- Use readable cards and charts.
+- Never generate fake data to make the dashboard look populated.
+
+======================================================================
+15. SEARCH AND FILTERS
+======================================================================
+
+Search across:
+- Product names
+- Categories
+- Descriptions
+- Tags
+- Keywords
+
+Add filters:
+- Category
+- Price
+- Product status
+- Recently added
+- Recently updated
+- Popular products
+
+Search should update smoothly and provide a useful empty state.
+
+======================================================================
+16. REQUEST A PRODUCT
+======================================================================
+
+Create a Request Product feature.
+
+Form fields:
+- Product name
+- Category
+- Description
+- Optional reference link
+- Optional additional information
+
+On submission:
+- Validate input.
+- Generate unique request ID.
+- Save to database.
+- Notify Telegram admin bot.
+- Show confirmation.
+
+Admin can review and update request status.
+
+======================================================================
+17. BLOG, ABOUT, AND CONTACT
+======================================================================
+
+BLOG:
+Create a proper admin-managed blog for tutorials, announcements, release notes, product updates, and articles.
+
+Fields:
+- Title
+- Cover image
+- Category
+- Date
+- Content
+- Tags
+- Draft/published status
+
+Only admin can create, edit, and delete posts.
+
+ABOUT:
+Create a professional page introducing vital.dev as an independent digital resource and freelance marketplace.
+
+CONTACT:
+Public social links:
+TikTok: https://www.tiktok.com/@yuani.nani
+Instagram: https://www.instagram.com/idk._9090909
+GitHub: https://github.com/secretoplatatito-wq
+Creator name: Yuan
+
+Do not publish personal phone contact information by default. Any public contact method must be explicitly enabled by the owner.
+
+======================================================================
+18. ADMINISTRATOR DASHBOARD
+======================================================================
+
+Create a dedicated, secure admin dashboard.
+
+Sections:
+1. Overview
+2. Products
+3. Upload Product
+4. Categories
+5. Orders
+6. Customers
+7. Points
+8. Delivery
+9. Support Requests
+10. Product Requests
+11. Blog Manager
+12. Analytics
+13. Website Settings
+14. Telegram Settings
+15. Payment Settings
+
+Admin abilities:
+- Add/edit/delete/hide/publish products
+- Import JSON
+- Upload files
+- Add product previews
+- Create/edit/reorder categories
+- Change category themes
+- Set prices and product statuses
+- View orders and customers within legitimate admin scope
+- Verify manual payments when manual mode is enabled
+- Resolve delivery failures
+- Review support and product requests
+- Publish blog posts
+- Change beta announcement/version
+- View analytics
+
+Create a secure first-admin setup procedure using a protected server-side function, migration, or trusted database administrative process. Do not use a hardcoded frontend password.
+
+======================================================================
+19. NO-RELOAD EXPERIENCE AND CHECKOUT RECOVERY
+======================================================================
+
+Use SPA navigation for internal pages. Do not unnecessarily reload the entire document when navigating.
+
+Do not prevent normal browser refresh/back/forward behavior.
+
+Checkout and orders must be persisted on the server. Refreshes, network interruptions, and accidental navigation must not corrupt an order or cause duplicate payment.
+
+Use:
+- Database-backed orders
+- Idempotency keys
+- Signed payment webhooks
+- Atomic points deductions
+- Safe retry handling
+- Clear pending/completed/failed states
+
+Restore order status from the backend after the customer returns. Never infer payment success from local storage.
+
+Use a GitHub Pages-compatible routing strategy and ensure refresh/deep links work.
+
+======================================================================
+20. TECHNICAL ARCHITECTURE
+======================================================================
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS or a maintainable styling system
+- Lucide icons
+- Accessible component patterns
+- Responsive layouts
+- SPA routing
+- CSS transitions/animations
+
+Backend recommendation:
+- Supabase Authentication
+- Supabase PostgreSQL
+- Supabase Storage
+- Supabase Edge Functions
+- Row Level Security
+- SQL migrations
+
+Cloudflare Turnstile may be used for CAPTCHA.
+
+Server-side functions should handle:
+- CAPTCHA verification
+- Payment creation
+- Payment webhook verification
+- Points awards and redemption
+- Product delivery authorization
+- Telegram notifications
+- Admin operations
+- Analytics processing
+
+GitHub Pages hosts the public frontend only. It does not securely run private backend logic, payment webhooks, or secret operations. Use the backend for those features.
+
+Database tables to create:
+- profiles
+- user_roles
+- categories
+- products
+- product_previews
+- private_product_delivery
+- orders
+- payments
+- deliveries
+- points_wallets
+- points_transactions
+- support_requests
+- product_requests
+- blog_posts
+- visitor_sessions
+- analytics_events
+- website_settings
+
+Create relationships, indexes, constraints, migrations, and RLS policies. Public product queries must never expose private delivery fields.
+
+======================================================================
+21. GITHUB REPOSITORY AND DEPLOYMENT
+======================================================================
+
+GitHub account:
+https://github.com/secretoplatatito-wq
+
+Repository name:
+vital-dev
+
+Suggested structure:
+
+vital-dev/
+  public/
+    favicon.svg
+    assets/
+  src/
+    components/
+    pages/
+    layouts/
+    hooks/
+    context/
+    services/
+    styles/
+    utils/
+    types/
+  supabase/
+    migrations/
+    functions/
+      verify-captcha/
+      create-payment/
+      payment-webhook/
+      deliver-product/
+      telegram-notify/
+      admin/
+    config.toml
+  .github/
+    workflows/
+      deploy.yml
+  .env.example
+  .gitignore
+  index.html
+  package.json
+  tsconfig.json
+  vite.config.ts
+  README.md
+  LICENSE
+
+Improve structure if necessary.
+
+GitHub Actions deployment must:
+1. Install dependencies.
+2. Run TypeScript checks.
+3. Run production build.
+4. Run available tests.
+5. Deploy frontend to GitHub Pages.
+
+Configure the correct Vite base path for the repository. Explain how to enable GitHub Pages.
+
+The website must work at the free GitHub Pages URL:
+https://secretoplatatito-wq.github.io/vital-dev/
+
+Do not assume the owner already owns vital.dev. The custom domain can be connected later if registered.
+
+If an authorized GitHub integration exists, ask for authorization and create the repository only when permitted. Otherwise, generate all project files and provide a ZIP archive or clear transfer instructions. Never claim an action succeeded unless it did.
+
+======================================================================
+22. ENVIRONMENT VARIABLES AND SECURITY
+======================================================================
+
+Provide .env.example with placeholder names only.
+
+Potential configuration variables include:
+- VITE_SUPABASE_URL
+- VITE_SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY (server-side only)
+- TURNSTILE_SECRET_KEY (server-side only)
+- TURNSTILE_SITE_KEY (public site key)
+- TELEGRAM_BOT_TOKEN (server-side only)
+- TELEGRAM_ADMIN_CHAT_ID (server-side only)
+- PAYMENT_PROVIDER_SECRET (server-side only)
+- PAYMENT_WEBHOOK_SECRET (server-side only)
+
+Use the actual provider's required variable names after checking its documentation.
+
+Never expose:
+- Telegram bot token
+- Supabase service-role key
+- Payment secret keys
+- CAPTCHA secret key
+- Admin credentials
+- Private delivery links
+
+Implement:
+- Server-side admin authorization
+- RLS
+- Input validation
+- File type/size validation
+- Rate limiting
+- CAPTCHA verification
+- Webhook signature verification
+- Idempotency
+- Private storage
+- Safe error handling
+- Secure logging
+- Customer data isolation
+
+======================================================================
+23. PERFORMANCE, RESPONSIVENESS, ACCESSIBILITY
+======================================================================
+
+Support:
+- Android phones
+- iPhones
+- Tablets
+- Desktop
+- Laptops
+- Large monitors
+
+Prioritize mobile usability.
+
+Optimize image loading, CSS animation, JavaScript bundles, database queries, and preview galleries.
+
+Use lazy loading where appropriate.
+
+Respect reduced-motion settings. Keep text readable and avoid excessive blur.
+
+======================================================================
+24. REQUIRED TESTS
+======================================================================
+
+Test these scenarios and fix failures:
+
+1. Visitor opens website.
+2. CAPTCHA succeeds.
+3. CAPTCHA fails and is recorded.
+4. Customer registers and logs in.
+5. Customer searches for product.
+6. Customer opens product details.
+7. Admin imports valid JSON.
+8. Admin import rejects invalid JSON.
+9. Admin uploads product manually.
+10. Customer starts checkout.
+11. Payment fails.
+12. Payment succeeds and webhook is verified.
+13. Customer receives correct product.
+14. Customer earns correct points.
+15. Customer pays using points.
+16. Points purchase earns no new points.
+17. Delivery failure creates support request.
+18. Telegram receives correct notification.
+19. Customer cannot access admin dashboard.
+20. Customer cannot access another customer's orders.
+21. Admin creates a category.
+22. Category theme transitions correctly.
+23. Refresh restores server-backed order status.
+24. Browser back/forward works.
+25. GitHub Pages build/deployment works.
+
+Do not mark a feature complete merely because its button exists. Test the actual workflow.
+
+======================================================================
+25. FINAL DESIGN POLISH
+======================================================================
+
+The final result must feel like a real independent digital brand.
+
+Pay attention to:
+- Typography hierarchy
+- Spacing
+- Product card proportions
+- Navigation
+- Button states
+- Category transitions
+- Loading states
+- Empty states
+- Error states
+- Success states
+- Checkout feedback
+- Admin dashboard organization
+- Mobile interactions
+
+Use purposeful micro-interactions. Avoid unnecessary animation.
+
+Keep the visual identity coherent while giving each category its own theme.
+
+======================================================================
+26. IMPLEMENTATION ORDER AND DELIVERY
+======================================================================
+
+Work in phases, but continue through all phases rather than stopping at a homepage.
+
+Phase 1: Inspect requirements, establish architecture, create project files and design system.
+Phase 2: Build responsive public pages and category theme transitions.
+Phase 3: Build database schema, migrations, authentication, and RLS.
+Phase 4: Build admin dashboard, categories, products, JSON/manual upload.
+Phase 5: Build customer accounts, orders, checkout, payment-provider integration points.
+Phase 6: Build points ledger and atomic redemption.
+Phase 7: Build private delivery and failed-delivery support requests.
+Phase 8: Build Telegram bot notifications and statistics.
+Phase 9: Build analytics, search, product requests, blog, about, contact.
+Phase 10: Add tests, documentation, GitHub Actions, and deployment instructions.
+
+If a phase depends on credentials or merchant onboarding, implement the code and configuration instructions, clearly mark it as awaiting credentials, and continue with the remaining work.
+
+Final deliverables:
+- Complete source code
+- Database migrations
+- Backend functions
+- RLS policies
+- Tests
+- .env.example
+- README
+- GitHub Actions workflow
+- GitHub Pages-compatible build
+- Clear setup and deployment instructions
+- ZIP archive if direct repository creation is unavailable
+
+NON-NEGOTIABLE:
+- No static-only mockup.
+- No fake functionality.
+- No fake payments.
+- No fake analytics.
+- No public admin controls.
+- No exposed secrets.
+- No delivery before verified payment.
+- No points for failed/canceled/points-funded purchases.
+- No unverified visits counted as successful visits.
+- No AI-generated imagery or watermarks.
+- No false claims about deployment or integrations.
+
+Build VITAL.DEV as a complete, polished, secure, responsive digital marketplace that the owner can maintain through the GitHub repository.

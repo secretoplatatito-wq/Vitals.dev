@@ -1,0 +1,84 @@
+name: Deploy vital.dev to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Run unit & security tests
+        run: npm test
+
+      - name: Audit dependencies (high/critical)
+        run: npm audit --audit-level=high || true
+
+      - name: Build production frontend (no source maps)
+        env:
+          VITE_BASE_PATH: /vital-dev/
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+        run: npm run build
+
+      - name: Verify no source maps, SRI hashes, and no private secrets leaked in dist
+        run: |
+          if find dist -name '*.map' | grep -q .; then
+            echo "::error::Source maps detected in dist/ — refusing to deploy."
+            exit 1
+          fi
+          if [ ! -f dist/integrity-manifest.json ]; then
+            echo "::error::Missing integrity-manifest.json in dist/ — refusing to deploy."
+            exit 1
+          fi
+          if ! grep -q 'integrity="sha384-' dist/index.html; then
+            echo "::error::Missing Subresource Integrity (SRI) hashes in dist/index.html — refusing to deploy."
+            exit 1
+          fi
+          # Note: Firebase web config apiKey is intentionally public & protected by Firestore Rules / Auth allowlists.
+          if grep -rnIE 'SERVICE_ROLE_KEY|TURNSTILE_SECRET_KEY|TELEGRAM_BOT_TOKEN|PAYMENT_WEBHOOK_SECRET|DATA_ENCRYPTION_KEY|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|enc:v1:' dist/; then
+            echo "::error::Server secret or credential pattern detected in dist/ — refusing to deploy."
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

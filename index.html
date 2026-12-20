@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vital.dev — Digital Marketplace &amp; Creator Essentials</title>
+    <meta
+      name="description"
+      content="Explore digital essentials, creative resources, wallpapers, widgets, templates, prompts, coding guides, and curated products crafted by Yuan."
+    />
+    <meta property="og:title" content="vital.dev — Digital Marketplace & Creator Essentials" />
+    <meta
+      property="og:description"
+      content="Everything essential. One digital space. Independent marketplace by Yuan."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#05030a" />
+    <meta name="copyright" content="© vital.dev — Yuan. All rights reserved." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('vital_theme_mode_v1') || 'obsidian';
+          var light = t === 'white' || t === 'cold-white' || t === 'warm-white';
+          var el = document.documentElement;
+          el.setAttribute('data-vital-theme', t);
+          el.setAttribute('data-vital-mode', light ? 'light' : 'dark');
+          if (light) el.classList.remove('dark'); else el.classList.add('dark');
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#05030a] text-[#f5f3ff] antialiased selection:bg-violet-500/35 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

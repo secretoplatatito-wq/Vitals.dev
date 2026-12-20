@@ -1,0 +1,613 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --vital-bg: #040308;
+  --vital-navy: #070512;
+  --vital-surface: #0b0816;
+  --vital-surface-elevated: #110c21;
+  --vital-hairline: rgba(212, 198, 255, 0.12);
+  --vital-hairline-strong: rgba(196, 181, 253, 0.28);
+  --vital-accent: #8b5cf6;
+  --vital-accent-soft: #c4b5fd;
+  --vital-accent-deep: #4c1d95;
+  --vital-text: #f6f4ff;
+  --vital-muted: #9e96b8;
+  --vital-subtle: #6f6789;
+  --vital-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vital-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-vital-theme='midnight'] {
+  color-scheme: dark;
+  --vital-bg: #040814;
+  --vital-navy: #071026;
+  --vital-surface: #0a1226;
+  --vital-surface-elevated: #0f1b38;
+  --vital-hairline: rgba(147, 197, 253, 0.14);
+  --vital-hairline-strong: rgba(147, 197, 253, 0.3);
+  --vital-accent: #3b82f6;
+  --vital-accent-soft: #93c5fd;
+  --vital-accent-deep: #1e3a8a;
+  --vital-text: #eff6ff;
+  --vital-muted: #94a8c9;
+  --vital-subtle: #647aa1;
+}
+
+html[data-vital-theme='white'] {
+  color-scheme: light;
+  --vital-bg: #ffffff;
+  --vital-navy: #f7f6fc;
+  --vital-surface: #f7f6fb;
+  --vital-surface-elevated: #efedf7;
+  --vital-hairline: rgba(17, 16, 24, 0.1);
+  --vital-hairline-strong: rgba(109, 40, 217, 0.28);
+  --vital-accent: #6d28d9;
+  --vital-accent-soft: #7c3aed;
+  --vital-accent-deep: #4c1d95;
+  --vital-text: #111018;
+  --vital-muted: #524e66;
+  --vital-subtle: #746f8a;
+}
+
+html[data-vital-theme='cold-white'] {
+  color-scheme: light;
+  --vital-bg: #eef3f9;
+  --vital-navy: #e5ecf5;
+  --vital-surface: #f7faff;
+  --vital-surface-elevated: #e7eef7;
+  --vital-hairline: rgba(15, 23, 42, 0.11);
+  --vital-hairline-strong: rgba(67, 56, 202, 0.28);
+  --vital-accent: #4338ca;
+  --vital-accent-soft: #4f46e5;
+  --vital-accent-deep: #312e81;
+  --vital-text: #0f172a;
+  --vital-muted: #475569;
+  --vital-subtle: #64748b;
+}
+
+html[data-vital-theme='warm-white'] {
+  color-scheme: light;
+  --vital-bg: #faf5ec;
+  --vital-navy: #f2eadc;
+  --vital-surface: #fffdf8;
+  --vital-surface-elevated: #f3ecdf;
+  --vital-hairline: rgba(31, 25, 21, 0.11);
+  --vital-hairline-strong: rgba(124, 58, 237, 0.26);
+  --vital-accent: #7c3aed;
+  --vital-accent-soft: #9a3412;
+  --vital-accent-deep: #5b21b6;
+  --vital-text: #1f1915;
+  --vital-muted: #61564c;
+  --vital-subtle: #827569;
+}
+
+html {
+  background-color: var(--vital-bg);
+  color: var(--vital-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 380ms var(--vital-ease), color 280ms var(--vital-ease);
+}
+
+body {
+  background-color: var(--vital-bg);
+  color: var(--vital-text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 380ms var(--vital-ease), color 280ms var(--vital-ease);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.38);
+  color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra-lightweight tactile micro-texture (zero SVG feTurbulence GPU cost) */
+.vital-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(196, 181, 253, 0.06) 0.5px, transparent 0.5px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+}
+
+/* Subtle cosmic micro-starfield inspired by deep-space studio atmosphere */
+.cosmic-stars {
+  background-image:
+    radial-gradient(1px 1px at 9% 14%, rgba(245, 243, 255, 0.58) 50%, transparent 100%),
+    radial-gradient(1px 1px at 24% 6%, rgba(196, 181, 253, 0.48) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 39% 19%, rgba(255, 255, 255, 0.42) 50%, transparent 100%),
+    radial-gradient(1px 1px at 54% 9%, rgba(221, 214, 254, 0.52) 50%, transparent 100%),
+    radial-gradient(1px 1px at 69% 23%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 11%, rgba(167, 139, 250, 0.52) 50%, transparent 100%),
+    radial-gradient(1px 1px at 94% 28%, rgba(255, 255, 255, 0.34) 50%, transparent 100%),
+    radial-gradient(1px 1px at 14% 48%, rgba(196, 181, 253, 0.28) 50%, transparent 100%),
+    radial-gradient(1px 1px at 47% 62%, rgba(255, 255, 255, 0.24) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 73% 52%, rgba(196, 181, 253, 0.28) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 76%, rgba(233, 213, 255, 0.32) 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 84%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  background-size: 980px 680px;
+}
+
+/* Restrained violet-lavender editorial highlight gradient */
+.vital-gradient-text {
+  background-image: linear-gradient(125deg, #f5f3ff 0%, #d8b4fe 44%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vital-lavender-text {
+  background-image: linear-gradient(110deg, #e9d5ff 0%, #a78bfa 62%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vital-hairline {
+  border-color: var(--vital-hairline);
+}
+
+.vital-glass {
+  background: rgba(8, 6, 16, 0.72);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Architectural elevated panel — minimal border, zero heavy glow clutter */
+.vital-card {
+  background: rgba(11, 8, 22, 0.66);
+  border: 1px solid var(--vital-hairline);
+  transition:
+    transform 420ms var(--vital-ease),
+    border-color 320ms var(--vital-ease),
+    background-color 320ms var(--vital-ease);
+}
+
+.vital-card:hover {
+  border-color: var(--vital-hairline-strong);
+  background: rgba(16, 12, 30, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Editorial sliding underline link */
+.vital-link-underline {
+  position: relative;
+}
+
+.vital-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 360ms var(--vital-ease);
+}
+
+.vital-link-underline:hover::after,
+.vital-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle hairline button shine (restrained, single pass) */
+.vital-btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 280ms var(--vital-ease),
+    background-color 260ms var(--vital-ease),
+    box-shadow 320ms var(--vital-ease);
+}
+
+.vital-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 36px -10px rgba(139, 92, 246, 0.45);
+}
+
+.vital-btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Scroll reveal helper (compositor-only) */
+.vital-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 780ms var(--vital-ease),
+    transform 780ms var(--vital-ease);
+  will-change: opacity, transform;
+}
+
+.vital-reveal[data-variant='fade'] {
+  transform: none;
+}
+
+.vital-reveal[data-variant='scale'] {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+}
+
+.vital-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Entrance animations (compositor only) */
+@keyframes vitalFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-up {
+  animation: vitalFadeUp 560ms var(--vital-ease) both;
+}
+
+@keyframes vitalHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero {
+  animation: vitalHeroEnter 880ms var(--vital-ease) both;
+}
+
+@keyframes vitalSilkDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.025);
+  }
+}
+
+@keyframes vitalSilkDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.6%, -1.4%, 0) scale(1.02);
+  }
+}
+
+.animate-silk-a {
+  animation: vitalSilkDriftA 22s ease-in-out infinite;
+}
+
+.animate-silk-b {
+  animation: vitalSilkDriftB 28s ease-in-out infinite;
+}
+
+@keyframes vitalWaveFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10px, 5px, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: vitalWaveFloat 20s ease-in-out infinite;
+}
+
+/* Infinite seamless category marquee */
+@keyframes vitalMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.vital-marquee-track {
+  animation: vitalMarquee 36s linear infinite;
+}
+
+.vital-marquee-shell:hover .vital-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Zero-rerender pointer radial spotlight sheen (React Bits principle) */
+.vital-spotlight {
+  position: relative;
+}
+
+.vital-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--vital-ease);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(196, 181, 253, 0.12),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+.vital-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Clean hidden scrollbar for horizontal exhibition galleries */
+.vital-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.vital-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft studio pass subtle sheen */
+.vital-pass-surface {
+  background:
+    radial-gradient(ellipse 90% 70% at 85% 15%, rgba(167, 139, 250, 0.24), transparent 58%),
+    radial-gradient(ellipse 75% 80% at 10% 95%, rgba(91, 33, 182, 0.28), transparent 60%),
+    #0b0816;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #040308;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 181, 253, 0.4);
+}
+
+/* Accessible high-contrast focus outline */
+:focus-visible {
+  outline: 2px solid var(--vital-accent-soft);
+  outline-offset: 3px;
+}
+
+/* Scrollbar adapts smoothly to active theme */
+::-webkit-scrollbar-track {
+  background: var(--vital-bg);
+}
+
+/* ---- Light Themes (Pure White, Cold White, Warm White) ---- */
+html[data-vital-mode='light'] body {
+  background-color: var(--vital-bg);
+  color: var(--vital-text);
+}
+
+html[data-vital-mode='light'] ::selection {
+  background: color-mix(in srgb, var(--vital-accent) 22%, transparent);
+  color: var(--vital-text);
+}
+
+html[data-vital-mode='light'] .vital-gradient-text {
+  background-image: linear-gradient(125deg, var(--vital-text) 0%, var(--vital-accent) 58%, var(--vital-accent-deep) 100%);
+}
+
+html[data-vital-mode='light'] .vital-lavender-text {
+  background-image: linear-gradient(110deg, var(--vital-accent-deep) 0%, var(--vital-accent) 72%, var(--vital-accent-soft) 100%);
+}
+
+html[data-vital-mode='light'] .vital-card {
+  background: color-mix(in srgb, var(--vital-surface) 92%, #ffffff 8%);
+  border-color: var(--vital-hairline);
+}
+
+html[data-vital-mode='light'] .vital-card:hover {
+  background: #ffffff;
+  border-color: var(--vital-hairline-strong);
+}
+
+html[data-vital-mode='light'] .vital-glass {
+  background: color-mix(in srgb, var(--vital-bg) 86%, transparent);
+}
+
+html[data-vital-mode='light'] .vital-spotlight::before {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--vital-accent) 10%, transparent),
+    transparent 65%
+  );
+}
+
+/* Keep header, footer, dropdowns, modals, and cards crisp in light themes */
+html[data-vital-mode='light'] header,
+html[data-vital-mode='light'] footer {
+  border-color: var(--vital-hairline) !important;
+}
+
+html[data-vital-mode='light'] header.backdrop-blur-md {
+  background-color: color-mix(in srgb, var(--vital-bg) 88%, transparent) !important;
+}
+
+html[data-vital-mode='light'] footer {
+  background-color: color-mix(in srgb, var(--vital-navy) 94%, transparent) !important;
+}
+
+html[data-vital-mode='light'] [class*='bg-[#04030'],
+html[data-vital-mode='light'] [class*='bg-[#05030'],
+html[data-vital-mode='light'] [class*='bg-[#06040'],
+html[data-vital-mode='light'] [class*='bg-[#07051'],
+html[data-vital-mode='light'] [class*='bg-[#08051'],
+html[data-vital-mode='light'] [class*='bg-[#0a071'],
+html[data-vital-mode='light'] [class*='bg-[#0b081'],
+html[data-vital-mode='light'] [class*='bg-[#0f0b1'],
+html[data-vital-mode='light'] [class*='bg-[#120c2'] {
+  background-color: color-mix(in srgb, var(--vital-surface) 95%, #ffffff 5%) !important;
+}
+
+html[data-vital-mode='light'] [class*='bg-black/'] {
+  background-color: color-mix(in srgb, var(--vital-text) 5%, transparent) !important;
+}
+
+html[data-vital-mode='light'] [class*='bg-white/['] {
+  background-color: color-mix(in srgb, var(--vital-text) 4.5%, transparent) !important;
+}
+
+html[data-vital-mode='light'] [class*='border-white/'] {
+  border-color: var(--vital-hairline) !important;
+}
+
+html[data-vital-mode='light'] [class*='divide-white/'] > :not(:first-child) {
+  border-color: var(--vital-hairline) !important;
+}
+
+/* Primary headings and body ink inside light themes */
+html[data-vital-mode='light'] .text-white:not(.vital-keep-light-text):not([data-vital-keep-dark] .text-white) {
+  color: var(--vital-text) !important;
+}
+
+html[data-vital-mode='light'] [class*='text-[#f5f3ff]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#ede9fe]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#e9e3f7]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#e9d5ff]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#d8d0ec]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#d5cdf0]']:not([data-vital-keep-dark] *) {
+  color: var(--vital-text) !important;
+}
+
+html[data-vital-mode='light'] [class*='text-[#c4bcd9]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#c6bddc]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#c2b9da]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#bdb5d8]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#b9aed4]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#b5add0]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#b2a9cc]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#a8a0c2]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#a097ba]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#9e96b8]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#968db2]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#958cb0]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#8e85aa]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#8d84a9]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#82799e]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#7a7196]']:not([data-vital-keep-dark] *) {
+  color: var(--vital-muted) !important;
+}
+
+html[data-vital-mode='light'] [class*='text-[#c4b5fd]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#a78bfa]']:not([data-vital-keep-dark] *) {
+  color: var(--vital-accent) !important;
+}
+
+html[data-vital-mode='light'] [class*='text-white/']:not([data-vital-keep-dark] *) {
+  color: var(--vital-subtle) !important;
+}
+
+html[data-vital-mode='light'] [class*='text-emerald-300'] {
+  color: #047857 !important;
+}
+
+html[data-vital-mode='light'] [class*='text-amber-100'],
+html[data-vital-mode='light'] [class*='text-amber-200'],
+html[data-vital-mode='light'] [class*='text-amber-300'] {
+  color: #92400e !important;
+}
+
+html[data-vital-mode='light'] [class*='bg-amber-950/'] {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+}
+
+html[data-vital-mode='light'] [class*='text-rose-100'],
+html[data-vital-mode='light'] [class*='text-rose-200'],
+html[data-vital-mode='light'] [class*='text-rose-300'] {
+  color: #be123c !important;
+}
+
+html[data-vital-mode='light'] [class*='bg-rose-950/'] {
+  background-color: #ffe4e6 !important;
+  border-color: #fda4af !important;
+}
+
+/* Primary white pill CTAs flip to crisp obsidian ink buttons in light mode */
+html[data-vital-mode='light'] button.bg-white,
+html[data-vital-mode='light'] a.bg-white,
+html[data-vital-mode='light'] span.bg-white {
+  background-color: var(--vital-text) !important;
+  color: var(--vital-bg) !important;
+}
+
+html[data-vital-mode='light'] button.bg-white:hover,
+html[data-vital-mode='light'] a.bg-white:hover {
+  background-color: var(--vital-accent-deep) !important;
+  color: #ffffff !important;
+}
+
+/* Monumental footer wordmark subtly etched in light mode */
+html[data-vital-mode='light'] footer p[class*='text-[clamp'] {
+  color: color-mix(in srgb, var(--vital-text) 7%, transparent) !important;
+}
+
+/* Preserve dark contrast inside ArtworkCover and Studio Pass cards */
+html[data-vital-mode='light'] [data-vital-keep-dark='true'] .text-white {
+  color: #ffffff !important;
+}
+
+html[data-vital-mode='light'] [data-vital-keep-dark='true'] [class*='bg-[#0'] {
+  background-color: #070512 !important;
+}
+
+html[data-vital-mode='light'] [data-vital-keep-dark='true'] {
+  color: #f5f3ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vital-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

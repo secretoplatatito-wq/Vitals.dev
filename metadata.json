@@ -1,0 +1,6 @@
+{
+  "name": "vital.dev",
+  "description": "Independent digital marketplace and curated creator resource hub by Yuan — wallpapers, widgets, templates, prompts, coding tools, and digital essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

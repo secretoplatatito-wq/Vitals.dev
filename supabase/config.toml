@@ -1,0 +1,18 @@
+project_id = "vital-dev"
+
+[api]
+enabled = true
+port = 54321
+
+[auth]
+enabled = true
+enable_signup = true
+
+[functions.verify-captcha]
+verify_jwt = false
+
+[functions.payment-webhook]
+verify_jwt = false
+
+[functions.telegram-notify]
+verify_jwt = false
