@@ -18,7 +18,11 @@ function collectDistFiles(dir: string, rootDir: string, out: string[] = []): str
 }
 
 export default defineConfig(() => {
-  const basePath = process.env.VITE_BASE_PATH || '/';
+  const rawBase = (process.env.VITE_BASE_PATH || '/').trim();
+  const basePath =
+    rawBase === '/' || rawBase === './' || !rawBase
+      ? rawBase || '/'
+      : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;
   return {
     base: basePath,
     esbuild: {
@@ -66,11 +70,17 @@ export default defineConfig(() => {
           const toDistPath = (rawUrl: string): string | null => {
             if (/^https?:\/\//i.test(rawUrl) || rawUrl.startsWith('//')) return null;
             let clean = rawUrl.split('?')[0].split('#')[0];
-            if (basePath !== '/' && clean.startsWith(basePath)) {
+            if (basePath !== '/' && basePath !== './' && clean.startsWith(basePath)) {
               clean = clean.slice(basePath.length);
             }
             clean = clean.replace(/^\.?\//, '');
-            const resolved = path.resolve(distDir, clean);
+            let resolved = path.resolve(distDir, clean);
+            if (!resolved.startsWith(distDir + path.sep) || !fs.existsSync(resolved)) {
+              const assetIdx = clean.indexOf('assets/');
+              if (assetIdx !== -1) {
+                resolved = path.resolve(distDir, clean.slice(assetIdx));
+              }
+            }
             if (!resolved.startsWith(distDir + path.sep) || !fs.existsSync(resolved)) return null;
             return resolved;
           };

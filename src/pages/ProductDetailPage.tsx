@@ -35,34 +35,7 @@ export function ProductDetailPage({ productId }: { productId: string }) {
     setActivePreviewIdx(0);
     setQuickEditOpen(false);
     setActiveThemeBySlug(product?.categorySlug || null);
-    const saveQuickEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const numericPrice = Number(editPrice);
-    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
-      toast('Enter a valid price greater than 0 PHP.', 'error');
-      return;
-    }
-    setSavingEdit(true);
-    try {
-      await apiFetch(`/api/admin/products/${product.id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({
-          name: editName.trim(),
-          pricePhp: numericPrice,
-          status: editStatus,
-        }),
-      });
-      await refreshCatalog();
-      setQuickEditOpen(false);
-      toast('Product updated.', 'success');
-    } catch (err) {
-      toast(err instanceof ApiError ? err.message : 'Unable to update product.', 'error');
-    } finally {
-      setSavingEdit(false);
-    }
-  };
-
-  return () => setActiveThemeBySlug(null);
+    return () => setActiveThemeBySlug(null);
   }, [product?.categorySlug, productId, setActiveThemeBySlug]);
 
   useEffect(() => {
@@ -129,6 +102,33 @@ export function ProductDetailPage({ productId }: { productId: string }) {
       toast(err instanceof ApiError ? err.message : 'Unable to add preview.', 'error');
     } finally {
       setUploading(false);
+    }
+  };
+
+  const saveQuickEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const numericPrice = Number(editPrice);
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+      toast('Enter a valid price greater than 0 PHP.', 'error');
+      return;
+    }
+    setSavingEdit(true);
+    try {
+      await apiFetch(`/api/admin/products/${product.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          name: editName.trim(),
+          pricePhp: numericPrice,
+          status: editStatus,
+        }),
+      });
+      await refreshCatalog();
+      setQuickEditOpen(false);
+      toast('Product updated.', 'success');
+    } catch (err) {
+      toast(err instanceof ApiError ? err.message : 'Unable to update product.', 'error');
+    } finally {
+      setSavingEdit(false);
     }
   };
 

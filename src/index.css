@@ -515,9 +515,13 @@ html[data-vital-mode='light'] [class*='text-[#c6bddc]']:not([data-vital-keep-dar
 html[data-vital-mode='light'] [class*='text-[#c2b9da]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#bdb5d8]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#b9aed4]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#b8b0d4]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#b5add0]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#b4abce]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#b2a9cc]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#aea5c8]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#a8a0c2]']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-[#a69dc2]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#a097ba]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#9e96b8]']:not([data-vital-keep-dark] *),
 html[data-vital-mode='light'] [class*='text-[#968db2]']:not([data-vital-keep-dark] *),
@@ -538,42 +542,59 @@ html[data-vital-mode='light'] [class*='text-white/']:not([data-vital-keep-dark] 
   color: var(--vital-subtle) !important;
 }
 
-html[data-vital-mode='light'] [class*='text-emerald-300'] {
+html[data-vital-mode='light'] [class*='text-emerald-300']:not([data-vital-keep-dark] *) {
   color: #047857 !important;
 }
 
-html[data-vital-mode='light'] [class*='text-amber-100'],
-html[data-vital-mode='light'] [class*='text-amber-200'],
-html[data-vital-mode='light'] [class*='text-amber-300'] {
+html[data-vital-mode='light'] [class*='text-amber-100']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-amber-200']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-amber-300']:not([data-vital-keep-dark] *) {
   color: #92400e !important;
 }
 
-html[data-vital-mode='light'] [class*='bg-amber-950/'] {
+html[data-vital-mode='light'] [class*='bg-amber-950/']:not([data-vital-keep-dark] *) {
   background-color: #fef3c7 !important;
   border-color: #fcd34d !important;
 }
 
-html[data-vital-mode='light'] [class*='text-rose-100'],
-html[data-vital-mode='light'] [class*='text-rose-200'],
-html[data-vital-mode='light'] [class*='text-rose-300'] {
+html[data-vital-mode='light'] [class*='text-rose-100']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-rose-200']:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] [class*='text-rose-300']:not([data-vital-keep-dark] *) {
   color: #be123c !important;
 }
 
-html[data-vital-mode='light'] [class*='bg-rose-950/'] {
+html[data-vital-mode='light'] [class*='bg-rose-950/']:not([data-vital-keep-dark] *) {
   background-color: #ffe4e6 !important;
   border-color: #fda4af !important;
 }
 
+/* Crisp ThemePicker popover rows in light mode */
+html[data-vital-mode='light'] .vital-theme-popover {
+  background-color: var(--vital-bg) !important;
+}
+
+html[data-vital-mode='light'] .vital-theme-popover button[aria-checked='false'] {
+  background-color: transparent !important;
+}
+
+html[data-vital-mode='light'] .vital-theme-popover button[aria-checked='false']:hover {
+  background-color: color-mix(in srgb, var(--vital-text) 5%, transparent) !important;
+}
+
+html[data-vital-mode='light'] .vital-theme-popover button[aria-checked='true'] {
+  background-color: color-mix(in srgb, var(--vital-accent) 9%, transparent) !important;
+}
+
 /* Primary white pill CTAs flip to crisp obsidian ink buttons in light mode */
-html[data-vital-mode='light'] button.bg-white,
-html[data-vital-mode='light'] a.bg-white,
-html[data-vital-mode='light'] span.bg-white {
+html[data-vital-mode='light'] button.bg-white:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] a.bg-white:not([data-vital-keep-dark] *),
+html[data-vital-mode='light'] span.bg-white:not([data-vital-keep-dark] *) {
   background-color: var(--vital-text) !important;
   color: var(--vital-bg) !important;
 }
 
-html[data-vital-mode='light'] button.bg-white:hover,
-html[data-vital-mode='light'] a.bg-white:hover {
+html[data-vital-mode='light'] button.bg-white:not([data-vital-keep-dark] *):hover,
+html[data-vital-mode='light'] a.bg-white:not([data-vital-keep-dark] *):hover {
   background-color: var(--vital-accent-deep) !important;
   color: #ffffff !important;
 }

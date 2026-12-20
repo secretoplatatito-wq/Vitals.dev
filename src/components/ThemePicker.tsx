@@ -95,7 +95,7 @@ export function ThemePicker({ variant = 'popover' }: { variant?: 'popover' | 'gr
         <div
           role="menu"
           aria-label="Choose theme"
-          className="vital-theme-popover absolute right-0 top-full z-50 mt-3 w-64 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0715]/97 p-2.5 shadow-2xl animate-fade-up"
+          className="vital-theme-popover absolute right-0 top-full z-50 mt-3 w-72 overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a0715]/97 p-2.5 shadow-2xl animate-fade-up"
         >
           <div className="flex items-center gap-2 px-2.5 pb-2 pt-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#958cb0]">
             <Palette className="h-3.5 w-3.5" />

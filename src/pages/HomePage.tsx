@@ -410,7 +410,7 @@ export function HomePage() {
                     priority
                   />
                 </div>
-                <div className="absolute left-4 top-4 z-10">
+                <div data-vital-keep-dark="true" className="absolute left-4 top-4 z-10">
                   <StatusBadge status={leadProduct.status} />
                 </div>
               </div>

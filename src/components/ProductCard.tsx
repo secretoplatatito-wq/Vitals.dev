@@ -62,7 +62,7 @@ export function ProductCard({
           className="h-full w-full"
           priority={featured}
         />
-        <div className="absolute left-3.5 top-3.5 z-10">
+        <div data-vital-keep-dark="true" className="absolute left-3.5 top-3.5 z-10">
           <StatusBadge status={product.status} />
         </div>
       </div>
@@ -146,7 +146,7 @@ export function ShowcaseTile({
           imageUrl={coverUrl}
           className="h-full w-full"
         />
-        <div className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
+        <div data-vital-keep-dark="true" className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
           <StatusBadge status={product.status} />
           <span className="font-mono text-[10px] tracking-[0.16em] text-white/65 tabular-nums">
             {String(index + 1).padStart(2, '0')}
