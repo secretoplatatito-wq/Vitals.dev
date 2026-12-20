@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react';
 import crypto from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
+
+const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 function collectDistFiles(dir: string, rootDir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
@@ -25,11 +28,6 @@ export default defineConfig(() => {
       : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;
   return {
     base: basePath,
-    esbuild: {
-      drop: ['debugger'] as ('debugger' | 'console')[],
-      pure: ['console.debug'],
-      banner: '/*! © vital.dev — Yuan. All rights reserved. */',
-    },
     build: {
       sourcemap: false,
       minify: 'esbuild' as const,
@@ -48,8 +46,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(configDir, 'dist');
+          const srcAssets = path.resolve(configDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -63,7 +61,12 @@ export default defineConfig(() => {
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) return;
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(configDir, 'dist');
+          // Never publish internal AI Studio prompt/spec attachments copied from public/assets/aistudio.
+          const distAiStudioDir = path.join(distDir, 'assets', 'aistudio');
+          if (fs.existsSync(distAiStudioDir)) {
+            fs.rmSync(distAiStudioDir, {recursive: true, force: true});
+          }
           const indexPath = path.join(distDir, 'index.html');
           if (!fs.existsSync(indexPath)) return;
 
@@ -145,7 +148,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(configDir, '.'),
       },
     },
     server: {

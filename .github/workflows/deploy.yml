@@ -43,7 +43,7 @@ jobs:
 
       - name: Build production frontend (no source maps)
         env:
-          VITE_BASE_PATH: /vital-dev/
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
@@ -61,6 +61,10 @@ jobs:
           fi
           if ! grep -q 'integrity="sha384-' dist/index.html; then
             echo "::error::Missing Subresource Integrity (SRI) hashes in dist/index.html — refusing to deploy."
+            exit 1
+          fi
+          if [ -d dist/assets/aistudio ]; then
+            echo "::error::Internal assets/aistudio directory detected in dist/ — refusing to deploy."
             exit 1
           fi
           # Note: Firebase web config apiKey is intentionally public & protected by Firestore Rules / Auth allowlists.
